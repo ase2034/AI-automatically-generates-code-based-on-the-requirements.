@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg-top: #f6efe5;
+  --bg-bottom: #eadbc7;
+  --panel: rgba(255, 252, 246, 0.88);
+  --panel-strong: rgba(255, 248, 238, 0.96);
+  --ink: #1f1a16;
+  --muted: #6c6258;
+  --line: rgba(97, 77, 59, 0.12);
+  --accent: #bd5f34;
+  --accent-deep: #8e3f1b;
+  --accent-soft: #f4d2bf;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(189, 95, 52, 0.18), transparent 28%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(57, 41, 31, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.panel-strong {
+  background: var(--panel-strong);
+}

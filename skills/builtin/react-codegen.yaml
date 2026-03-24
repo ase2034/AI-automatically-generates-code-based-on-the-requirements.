@@ -1,0 +1,18 @@
+name: react-codegen
+trigger: generate_frontend
+rules:
+  - id: typescript-required
+    severity: error
+    description: "所有组件必须使用 TypeScript (.tsx)"
+  - id: props-typed
+    severity: error
+    description: "组件 Props 必须定义 TypeScript interface"
+  - id: hooks-only
+    severity: warn
+    description: "使用 React Hooks，不使用 Class 组件"
+  - id: tailwind-styling
+    severity: warn
+    description: "使用 Tailwind CSS 进行样式设置"
+output_format:
+  - filename: "组件文件路径"
+  - code: "TSX 组件代码"

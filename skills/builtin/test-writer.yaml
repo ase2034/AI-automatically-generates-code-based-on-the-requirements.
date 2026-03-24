@@ -1,0 +1,15 @@
+name: test-writer
+trigger: generate_test
+rules:
+  - id: table-driven
+    severity: error
+    description: "必须使用 table-driven test 模式"
+  - id: mock-external
+    severity: error
+    description: "必须 mock 外部依赖（DB, Redis, HTTP 等），不依赖真实服务"
+  - id: coverage-target
+    severity: warn
+    description: "测试覆盖率目标 ≥80%"
+output_format:
+  - filename: "测试文件路径"
+  - code: "测试代码"

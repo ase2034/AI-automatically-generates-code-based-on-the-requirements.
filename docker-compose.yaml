@@ -1,0 +1,14 @@
+services:
+  goforge:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DB_PATH: /data/goforge.db
+    volumes:
+      - goforge-data:/data
+      - ./skills/custom:/app/skills/custom
+
+volumes:
+  goforge-data:

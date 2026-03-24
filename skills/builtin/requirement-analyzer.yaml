@@ -1,0 +1,17 @@
+name: requirement-analyzer
+trigger: analyze_requirement
+rules:
+  - id: must-have-entities
+    severity: error
+    description: "输出必须包含实体列表（entities），至少 1 个"
+  - id: must-have-apis
+    severity: error
+    description: "输出必须包含 API 端点列表（apis），至少 1 个"
+  - id: must-have-rules
+    severity: warn
+    description: "输出应包含业务规则列表（business_rules）"
+output_format:
+  - entities: "实体名称及其属性列表"
+  - apis: "API 端点、方法、请求/响应结构"
+  - business_rules: "业务逻辑约束"
+  - dependencies: "实体间依赖关系"

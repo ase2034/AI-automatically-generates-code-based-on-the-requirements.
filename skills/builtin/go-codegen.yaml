@@ -1,0 +1,18 @@
+name: go-codegen
+trigger: generate_code
+rules:
+  - id: no-sql-concat
+    severity: error
+    description: "禁止 SQL 字符串拼接，必须参数化查询"
+  - id: error-wrapping
+    severity: error
+    description: "跨层错误必须 wrap，携带上下文"
+  - id: max-function-lines
+    severity: warn
+    value: 50
+    description: "单函数不超过 50 行"
+output_format:
+  - filename: "生成的文件路径"
+  - package: "包名"
+  - code: "Go 源码"
+  - explanation: "生成逻辑说明"

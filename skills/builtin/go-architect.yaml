@@ -1,0 +1,16 @@
+name: go-architect
+trigger: design_architecture
+rules:
+  - id: layered-architecture
+    severity: error
+    description: "必须使用分层架构: handler → service → dao → model，禁止跳层调用"
+  - id: interface-driven
+    severity: warn
+    description: "service 层应定义接口，dao 层实现接口"
+  - id: dependency-injection
+    severity: warn
+    description: "上层通过构造函数注入下层依赖"
+output_format:
+  - layers: "架构分层说明"
+  - modules: "模块划分及职责"
+  - interfaces: "关键接口定义"
